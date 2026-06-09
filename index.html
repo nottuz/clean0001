@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>클린매니저 MVP</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    color:#333;
+}
+
+header{
+    background:#1f6feb;
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+}
+
+header h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+header p{
+    font-size:18px;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:40px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:30px;
+    font-size:32px;
+}
+
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    color:#1f6feb;
+    margin-bottom:15px;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.dashboard-box{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+.dashboard-box h2{
+    color:#1f6feb;
+    margin-bottom:10px;
+}
+
+.login-box{
+    max-width:400px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+.login-box input{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.login-box button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#1f6feb;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.feature-list{
+    list-style:none;
+}
+
+.feature-list li{
+    padding:8px 0;
+    border-bottom:1px solid #eee;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:50px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>클린매니저</h1>
+    <p>청소업체 전용 ERP & 현장관리 시스템</p>
+</header>
+
+<div class="container">
+
+    <h2 class="section-title">로그인</h2>
+
+    <div class="login-box">
+        <input type="text" placeholder="아이디">
+        <input type="password" placeholder="비밀번호">
+        <button>로그인</button>
+    </div>
+
+</div>
+
+<div class="container">
+
+    <h2 class="section-title">권한 구분</h2>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <h3>관리자</h3>
+            <ul class="feature-list">
+                <li>고객관리</li>
+                <li>일정관리</li>
+                <li>출퇴근관리</li>
+                <li>사진검수</li>
+                <li>월간보고서</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>담당자</h3>
+            <ul class="feature-list">
+                <li>오늘 작업 확인</li>
+                <li>QR 출근</li>
+                <li>체크리스트</li>
+                <li>사진 등록</li>
+                <li>특이사항 작성</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>고객</h3>
+            <ul class="feature-list">
+                <li>청소 결과 확인</li>
+                <li>전후 사진 확인</li>
+                <li>게시판 문의</li>
+                <li>작업 이력 조회</li>
+                <li>월간 보고서</li>
+            </ul>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="container">
+
+    <h2 class="section-title">관리자 대시보드</h2>
+
+    <div class="dashboard">
+
+        <div class="dashboard-box">
+            <h2>32건</h2>
+            <p>오늘 작업</p>
+        </div>
+
+        <div class="dashboard-box">
+            <h2>14/16</h2>
+            <p>출근현황</p>
+        </div>
+
+        <div class="dashboard-box">
+            <h2>3건</h2>
+            <p>고객 요청</p>
+        </div>
+
+        <div class="dashboard-box">
+            <h2>18건</h2>
+            <p>사진 검수 대기</p>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="container">
+
+    <h2 class="section-title">MVP 주요 기능</h2>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <h3>고객관리</h3>
+            <p>고객 정보 및 계약 정보 관리</p>
+        </div>
+
+        <div class="card">
+            <h3>정기청소 일정</h3>
+            <p>캘린더 기반 일정 관리</p>
+        </div>
+
+        <div class="card">
+            <h3>QR 출퇴근</h3>
+            <p>현장 도착 후 QR 체크</p>
+        </div>
+
+        <div class="card">
+            <h3>체크리스트</h3>
+            <p>현장별 청소 범위 관리</p>
+        </div>
+
+        <div class="card">
+            <h3>사진 등록</h3>
+            <p>작업 전·후 사진 관리</p>
+        </div>
+
+        <div class="card">
+            <h3>고객 게시판</h3>
+            <p>문의 및 요청사항 접수</p>
+        </div>
+
+        <div class="card">
+            <h3>월간 보고서</h3>
+            <p>자동 보고서 생성</p>
+        </div>
+
+        <div class="card">
+            <h3>권한 관리</h3>
+            <p>관리자/담당자/고객 구분</p>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 클린매니저 MVP
+</footer>
+
+</body>
+</html>
